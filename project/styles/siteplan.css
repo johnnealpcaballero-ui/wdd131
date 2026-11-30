@@ -1,0 +1,54 @@
+body {
+    background-color: #F8F4E8;
+    color: #333333;
+    font-family: Roboto, Arial, sans-serif;
+    margin: 0;
+}
+
+header {
+    background-color: #243447;
+    color: #F8F4E8;
+    text-align: center;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+}
+
+h2 {
+    border-bottom: 3px solid #D4A64A;
+    padding-bottom: 8px;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section img {
+    display: block;
+    width: 60%;
+    max-width: 500px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.mobile-wireframe {
+    display: block;
+    width: 40%;
+    height: 500px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+footer {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 1.2rem;
+    text-align: center;
+    line-height: 1.8;
+    color: #F8F4E8;
+    background-color: #243447;
+}
