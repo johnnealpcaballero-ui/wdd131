@@ -1,8 +1,14 @@
 const today = new Date();
 
-document.querySelector("#currentyear").textContent = today.getFullYear()
+const yearElement = document.querySelector("#currentyear");
+if (yearElement) {
+    yearElement.textContent = today.getFullYear();
+}
 
-document.querySelector("#lastModified").textContent = `Last Modification: ${document.lastModified}`;
+const modifiedElement = document.querySelector("#lastModified");
+if (modifiedElement) {
+    modifiedElement.textContent = `Last Modification: ${document.lastModified}`;
+}
 
 const products = [
   {
@@ -34,9 +40,33 @@ const products = [
 
 const productSelect = document.querySelector("#productName");
 
-products.forEach((product) => {
+if (productSelect) {
+  products.forEach((product) => {
     const option = document.createElement("option");
     option.value = product.id;
     option.textContent = product.name;
     productSelect.appendChild(option);
-});
+  });
+}
+
+const reviewCountDisplay = document.querySelector("#reviewCount");
+const params = new URLSearchParams(window.location.search);
+const submittedProduct = params.get("productName");
+
+let reviewCount = Number(localStorage.getItem("reviewCount")) || 0;
+
+if (reviewCountDisplay && submittedProduct) {
+    if (submittedProduct) {
+        const submissionKey = "lastReviewSubmission";
+        const submissionId = window.location.search;
+
+        if (sessionStorage.getItem(submissionKey) !== submissionId) {
+            reviewCount++;
+            localStorage.setItem("reviewCount", reviewCount);
+            sessionStorage.setItem(submissionKey, submissionId);
+        }
+    }
+
+    reviewCountDisplay.textContent = reviewCount;
+}
+
